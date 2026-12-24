@@ -1,0 +1,75 @@
+name: Deploy TeamShuffle to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site zip and prepare Pages artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site extracted
+          if [ -f teamshuffle.zip ]; then
+            unzip -q -o teamshuffle.zip -d extracted
+            echo "Extracted files:"
+            find extracted -type f | sort
+            if [ -f extracted/index.html ]; then
+              SRC="extracted"
+            else
+              INDEX="$(find extracted -name index.html | awk '{print gsub(/\//,"/"), $0}' | sort -n | head -n1 | cut -d' ' -f2-)"
+              test -n "$INDEX"
+              SRC="$(dirname "$INDEX")"
+            fi
+            echo "Site source: $SRC"
+            rsync -a --exclude='.github' --exclude='.git' "$SRC"/ _site/
+            rsync -a --exclude='.github' --exclude='.git' "$SRC"/ ./
+            rm -f teamshuffle.zip
+          else
+            rsync -a --exclude='.github' --exclude='.git' --exclude='_site' --exclude='extracted' ./ _site/
+          fi
+          test -f _site/index.html
+          if [ ! -f _site/sitemap.xml ]; then
+            TODAY="$(date -u +%F)"
+            printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' '  <url>' '    <loc>https://huain12.github.io/teamshuffle/</loc>' "    <lastmod>$TODAY</lastmod>" '    <changefreq>weekly</changefreq>' '    <priority>1.0</priority>' '  </url>' '</urlset>' > _site/sitemap.xml
+          fi
+          if [ ! -f _site/robots.txt ]; then
+            printf '%s\n' 'User-agent: *' 'Allow: /' 'Sitemap: https://huain12.github.io/teamshuffle/sitemap.xml' > _site/robots.txt
+          fi
+          cp -f _site/sitemap.xml ./sitemap.xml
+          cp -f _site/robots.txt ./robots.txt
+          rm -rf extracted _site/.github
+          ls -la _site
+      - name: Commit extracted files
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!_site'
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+          else
+            git commit -m "Extract TeamShuffle site [skip ci]"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
