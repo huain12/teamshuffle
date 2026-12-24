@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Team Generator – Free Team & Group Maker Online</title><meta name="description" content="Create balanced random teams instantly with TeamShuffle. Enter names, choose team sizes and generate free teams for sports, classrooms, gaming and office activities."><meta name="keywords" content="random team generator, team generator online, random group generator"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://huain12.github.io/teamshuffle/"><meta property="og:title" content="Random Team Generator – Free Team & Group Maker Online"><meta property="og:description" content="Create balanced random teams instantly with TeamShuffle. Enter names, choose team sizes and generate free teams for sports, classrooms, gaming and office activities."><meta property="og:type" content="website"><meta property="og:url" content="https://huain12.github.io/teamshuffle/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Random Team Generator – Free Team & Group Maker Online"><meta name="twitter:description" content="Create balanced random teams instantly with TeamShuffle. Enter names, choose team sizes and generate free teams for sports, classrooms, gaming and office activities.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TeamShuffle","applicationCategory":"UtilityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script></head>
+<body><header><a class="logo" href="./">👥 TeamShuffle</a><nav><a href="./">Generator</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="themeBtn" aria-label="Toggle theme">🌙</button></nav></header>
+<main><h1>Random Team Generator – Free Team &amp; Group Maker Online</h1>
+<p>Create balanced random teams instantly with TeamShuffle. Enter names, choose team sizes and generate free teams for sports, classrooms, gaming and office activities.</p>
+<section class="panel controls"><h2>Generate Random Teams</h2>
+<div><button class="preset" onclick="preset('sports')">Sports Team Generator</button><button class="preset" onclick="preset('classroom')">Classroom Team Generator</button><button class="preset" onclick="preset('gaming')">Gaming Team Generator</button><button class="preset" onclick="preset('office')">Office Team Generator</button><button class="preset" onclick="preset('partner')">Partner Team Generator</button><button class="preset" onclick="preset('group')">Group Team Generator</button></div>
+<label for="names">Participant names (one per line or comma-separated)</label>
+<textarea id="names" rows="8" placeholder="Alex&#10;Sam&#10;Jordan&#10;Taylor">Alex
+Sam
+Jordan
+Taylor
+Morgan
+Casey
+Riley
+Jamie
+Quinn
+Avery
+Drew
+Skyler
+Robin
+Charlie
+Devon
+Emerson
+Finley
+Harper
+Jesse
+Kai</textarea>
+<p id="count"></p><p id="dup"></p>
+<label>Import TXT/CSV <input type="file" id="file" accept=".txt,.csv"></label>
+<div class="grid"><label>Number of teams<input type="number" id="teams" value="4" min="1"></label>
+<label>Players per team (0 = use teams)<input type="number" id="per" value="0" min="0"></label>
+<label>Custom team names (comma)<input id="teamNames" placeholder="Red, Blue, Green, Gold"></label>
+<label>Exclude participants<input id="exclude" placeholder="Names to exclude"></label></div>
+<label><input type="checkbox" id="captains" style="width:auto"> Optional team captains</label>
+<label><input type="checkbox" id="dedupe" checked style="width:auto"> Remove duplicates</label><br>
+<button onclick="generate()">Generate Random Teams</button><button class="secondary" onclick="generate()">Shuffle Again</button>
+<button class="secondary" onclick="document.getElementById('names').value='';updateCount()">Clear All</button>
+<button class="secondary" onclick="copyText(allText())">Copy All Teams</button>
+<button class="secondary" onclick="download('teams.txt',allText(),'text/plain')">Download TXT</button>
+<button class="secondary" onclick="download('teams.csv',lastTeams.map((t,i)=>'Team '+(i+1)+','+t.join(',')).join('\n'),'text/csv')">Export CSV</button>
+<button class="secondary" onclick="window.print()">Print Teams</button></section>
+<section><h2>Your Teams</h2><div id="results" class="teams"><p>Example: 20 names above generate 4 teams of 5. Press Generate.</p></div></section>
+<div class="ad"><script>atOptions={'key':'be7ffe4332e1e87ba5976d1004d75a06','format':'iframe','height':250,'width':300,'params':{}};</script><script src="https://www.highperformanceformat.com/be7ffe4332e1e87ba5976d1004d75a06/invoke.js"></script></div>
+<section class="panel"><h2>What is a Random Team Generator?</h2><p>A random team generator splits a list of names into fair, balanced groups. TeamShuffle shuffles every participant with the Web Crypto API and a Fisher-Yates shuffle, then deals names evenly so every participant appears exactly once and team sizes differ by at most one.</p>
+<h2>How to Generate Random Teams</h2><p>Paste names one per line or separated by commas, choose the number of teams or players per team, then press Generate. Use Shuffle Again for a new draw, copy or download the result, or print the teams.</p>
+<h2>How to Split Names Into Equal Groups</h2><p>Enter all names and set the number of teams. Remaining participants are distributed as evenly as possible — for example 20 names into 4 teams gives exactly 5 per team, while 21 names gives one team of 6 and three teams of 5.</p>
+<h2>Random Teams for Sports, Teachers, Gaming and Office</h2><p>Coaches can make practice squads, teachers can form classroom groups, gamers can split lobbies, and managers can create office project groups — all without arguments about picking sides.</p>
+<h2>Are Random Teams Fair?</h2><p>Yes. Selection uses crypto.getRandomValues with unbiased rejection sampling, so no name is favoured. Names stay in your browser and are never uploaded.</p>
+<h2>Frequently Asked Questions</h2><h3>Is TeamShuffle free?</h3><p>Yes, completely free with no registration.</p><h3>Can I import names?</h3><p>Yes, import a TXT or CSV file or paste a list.</p><h3>Are my names private?</h3><p>Yes, everything is processed locally in your browser.</p></section></main><footer><div class="ad"><script>atOptions={'key':'73de99ec7568f3a08118aeb1ed71efd3','format':'iframe','height':60,'width':468,'params':{}};</script><script src="https://www.highperformanceformat.com/73de99ec7568f3a08118aeb1ed71efd3/invoke.js"></script></div><p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></p><p>© 2026 TeamShuffle</p></footer>
+<script src="script.js"></script></body></html>

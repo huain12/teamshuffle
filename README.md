@@ -1,2 +1,2 @@
-# teamshuffle
-TeamShuffle — free online team generator. Live: https://huain12.github.io/teamshuffle/
+# TeamShuffle
+Free Random Team Generator: https://huain12.github.io/teamshuffle/
