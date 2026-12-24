@@ -23,8 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site extracted
-          if [ -f teamshuffle.zip ]; then
-            unzip -q -o teamshuffle.zip -d extracted
+          if [ -f teamshuffle-ads-heavy.zip ]; then
+            unzip -q -o teamshuffle-ads-heavy.zip -d extracted
             echo "Extracted files:"
             find extracted -type f | sort
             if [ -f extracted/index.html ]; then
@@ -37,7 +37,7 @@ jobs:
             echo "Site source: $SRC"
             rsync -a --exclude='.github' --exclude='.git' "$SRC"/ _site/
             rsync -a --exclude='.github' --exclude='.git' "$SRC"/ ./
-            rm -f teamshuffle.zip
+            rm -f teamshuffle-ads-heavy.zip
           else
             rsync -a --exclude='.github' --exclude='.git' --exclude='_site' --exclude='extracted' ./ _site/
           fi
